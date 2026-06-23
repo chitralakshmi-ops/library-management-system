@@ -1,0 +1,26 @@
+[
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "isbn": "12345",
+    "is_checked_out": false
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "isbn": "67890",
+    "is_checked_out": false
+  },
+  {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "isbn": "11111",
+    "is_checked_out": false
+  },
+  {
+    "title": "harry potter and the philosopher's stone",
+    "author": "J K Rowling",
+    "isbn": "",
+    "is_checked_out": false
+  }
+]

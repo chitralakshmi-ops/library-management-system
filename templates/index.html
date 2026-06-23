@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #f5f0e8; color: #1a1f3a; min-height: 100vh; }
+
+  nav { background: #1a1f3a; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 22px; color: #c9a84c; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a { color: #c8c8d8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 6px; transition: all 0.2s; }
+  .nav-links a:hover { color: #fff; background: rgba(201,168,76,0.15); }
+  .nav-links a.active { color: #c9a84c; }
+
+  .hero { background: #1a1f3a; padding: 48px 40px 40px; border-bottom: 2px solid #c9a84c; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 38px; color: #f5f0e8; font-weight: 600; }
+  .hero p { color: #8a8faa; margin-top: 8px; font-size: 15px; }
+
+  .stats { display: flex; gap: 24px; padding: 28px 40px; border-bottom: 1px solid #ddd8cc; background: #fff; }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-value { font-size: 28px; font-weight: 600; color: #1a1f3a; font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.8px; }
+  .stat-divider { width: 1px; background: #ddd8cc; }
+
+  .content { padding: 32px 40px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #1a1f3a; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: #c9a84c; opacity: 0.4; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,31,58,0.07); }
+  thead tr { background: #1a1f3a; }
+  thead th { padding: 14px 20px; text-align: left; font-size: 12px; font-weight: 500; color: #c9a84c; text-transform: uppercase; letter-spacing: 1px; }
+  tbody tr { border-bottom: 1px solid #f0ebe0; transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #faf7f0; }
+  tbody td { padding: 16px 20px; font-size: 14px; color: #1a1f3a; }
+  .title-cell { font-weight: 500; }
+  .author-cell { color: #555; }
+  .isbn-cell { color: #999; font-size: 13px; font-family: monospace; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .badge-available { background: #e8f5ee; color: #1a7a45; }
+  .badge-checked { background: #fdecea; color: #c0392b; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .badge-available .badge-dot { background: #1a7a45; }
+  .badge-checked .badge-dot { background: #c0392b; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: #aaa; }
+  .empty-state p { font-size: 15px; margin-bottom: 16px; }
+  .empty-state a { color: #c9a84c; text-decoration: none; font-weight: 500; }
+
+  .add-btn { display: inline-flex; align-items: center; gap: 8px; background: #c9a84c; color: #1a1f3a; text-decoration: none; padding: 10px 20px; border-radius: 7px; font-weight: 600; font-size: 14px; transition: opacity 0.2s; }
+  .add-btn:hover { opacity: 0.88; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">&#128218; The Library</span>
+  <div class="nav-links">
+    <a href="/" class="active">Collection</a>
+    <a href="/add">Add Book</a>
+    <a href="/checkout">Check Out</a>
+    <a href="/return">Return</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Book Collection</h1>
+  <p>Manage your library — check out, return, and discover books.</p>
+</div>
+
+{% set total = books | length %}
+{% set checked_out = books | selectattr("is_checked_out") | list | length %}
+{% set available = total - checked_out %}
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat-value">{{ total }}</span>
+    <span class="stat-label">Total Books</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-value">{{ available }}</span>
+    <span class="stat-label">Available</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-value">{{ checked_out }}</span>
+    <span class="stat-label">Checked Out</span>
+  </div>
+</div>
+
+<div class="content">
+  <div class="top-bar">
+    <h2 class="section-title" style="margin-bottom:0; flex:1;">All Books</h2>
+    <a href="/add" class="add-btn">+ Add Book</a>
+  </div>
+
+  {% if books %}
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td class="title-cell">{{ book.title }}</td>
+        <td class="author-cell">{{ book.author }}</td>
+        <td class="isbn-cell">{{ book.isbn }}</td>
+        <td>
+          {% if book.is_checked_out %}
+          <span class="badge badge-checked"><span class="badge-dot"></span> Checked Out</span>
+          {% else %}
+          <span class="badge badge-available"><span class="badge-dot"></span> Available</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <p>No books yet. <a href="/add">Add your first book</a> to get started.</p>
+  </div>
+  {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #f5f0e8; color: #1a1f3a; min-height: 100vh; }
+
+  nav { background: #1a1f3a; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 22px; color: #c9a84c; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a { color: #c8c8d8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 6px; transition: all 0.2s; }
+  .nav-links a:hover { color: #fff; background: rgba(201,168,76,0.15); }
+  .nav-links a.active { color: #c9a84c; }
+
+  .hero { background: #1a1f3a; padding: 48px 40px 40px; border-bottom: 2px solid #c9a84c; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 38px; color: #f5f0e8; font-weight: 600; }
+  .hero p { color: #8a8faa; margin-top: 8px; font-size: 15px; }
+
+  .content { padding: 40px; max-width: 560px; }
+  
+  .form-card { background: #fff; border-radius: 12px; padding: 36px; box-shadow: 0 2px 12px rgba(26,31,58,0.07); }
+  .form-group { margin-bottom: 22px; }
+  label { display: block; font-size: 13px; font-weight: 500; color: #555; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.6px; }
+  input[type="text"] { width: 100%; padding: 11px 14px; border: 1.5px solid #ddd8cc; border-radius: 7px; font-size: 15px; font-family: 'Inter', sans-serif; color: #1a1f3a; background: #faf7f0; transition: border-color 0.2s; outline: none; }
+  input[type="text"]:focus { border-color: #c9a84c; background: #fff; }
+  .submit-btn { width: 100%; padding: 13px; background: #1a1f3a; color: #c9a84c; border: none; border-radius: 7px; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; transition: opacity 0.2s; margin-top: 8px; }
+  .submit-btn:hover { opacity: 0.88; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: #888; text-decoration: none; font-size: 14px; margin-bottom: 24px; }
+  .back-link:hover { color: #1a1f3a; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">&#128218; The Library</span>
+  <div class="nav-links">
+    <a href="/">Collection</a>
+    <a href="/add" class="active">Add Book</a>
+    <a href="/checkout">Check Out</a>
+    <a href="/return">Return</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Add a Book</h1>
+  <p>Expand the collection with a new title.</p>
+</div>
+
+<div class="content">
+  <a href="/" class="back-link">&#8592; Back to collection</a>
+  <div class="form-card">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" placeholder="e.g. The Great Gatsby">
+    </div>
+    <div class="form-group">
+      <label for="author">Author</label>
+      <input type="text" id="author" placeholder="e.g. F. Scott Fitzgerald">
+    </div>
+    <div class="form-group">
+      <label for="isbn">ISBN</label>
+      <input type="text" id="isbn" placeholder="e.g. 9780743273565">
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Add to Collection</button>
+  </div>
+</div>
+
+<script>
+  function submitForm() {
+    const title = document.getElementById('title').value.trim();
+    const author = document.getElementById('author').value.trim();
+    const isbn = document.getElementById('isbn').value.trim();
+    if (!title || !author || !isbn) { alert('Please fill in all fields.'); return; }
+    const form = document.createElement('form');
+    form.method = 'POST'; form.action = '/add';
+    [['title', title], ['author', author], ['isbn', isbn]].forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.name = name; input.value = value;
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') submitForm(); });
+</script>
+</body>
+</html>
